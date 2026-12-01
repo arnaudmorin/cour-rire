@@ -184,7 +184,10 @@ h1 em{font-style:normal;color:var(--rouge)}
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": ["CollectionPage", "ImageGallery"],
+   "@type": [
+    "CollectionPage",
+    "ImageGallery"
+   ],
    "name": "Album photo de l'édition 2026 — Cour-Rire à l'Infini",
    "inLanguage": "fr",
    "description": "Photographies de la première édition de Cour-Rire à l'Infini, les 10 et 11 octobre 2026 à l'étang de Boulet, à Feins (35440) : backyard ultra, trail, randonnée et courses enfants.",
@@ -202,18 +205,54 @@ h1 em{font-style:normal;color:var(--rouge)}
       "postalCode": "35440",
       "addressRegion": "Bretagne",
       "addressCountry": "FR"
+     },
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 48.3369,
+      "longitude": -1.6435
      }
+    },
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "inLanguage": "fr",
+    "image": "https://www.cour-rire.fr/img/finishers.jpg",
+    "url": "https://www.cour-rire.fr/#edition2026",
+    "description": "Première édition de Cour-Rire à l'Infini, les 10 et 11 octobre 2026 à l'étang de Boulet, à Feins (35440) : backyard ultra, trail, randonnée et courses enfants. Deux finishers à 30 heures et 201 kilomètres.",
+    "organizer": {
+     "@type": "SportsOrganization",
+     "name": "Association Cour-Rire",
+     "url": "https://www.cour-rire.fr/"
     }
    },
-   "creator": { "@type": "Person", "name": "Nathan Lemoine", "alternateName": "nathan.l.photographe" },
-   "copyrightHolder": { "@type": "Person", "name": "Nathan Lemoine" },
-   "isPartOf": { "@type": "WebSite", "name": "Cour-Rire à l'Infini" }
+   "creator": {
+    "@type": "Person",
+    "name": "Nathan Lemoine",
+    "alternateName": "nathan.l.photographe"
+   },
+   "copyrightHolder": {
+    "@type": "Person",
+    "name": "Nathan Lemoine"
+   },
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Cour-Rire à l'Infini"
+   },
+   "url": "https://www.cour-rire.fr/album.html"
   },
   {
    "@type": "BreadcrumbList",
    "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Cour-Rire à l'Infini" },
-    { "@type": "ListItem", "position": 2, "name": "Album photo 2026" }
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Cour-Rire à l'Infini",
+     "item": "https://www.cour-rire.fr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Album photo 2026"
+    }
    ]
   }
  ]
