@@ -554,9 +554,25 @@ main,header,footer,.ribbon,.ticker{padding-left:var(--rail)}
 .tl__row--night{background:linear-gradient(90deg,rgba(122,77,214,.14),transparent 70%)}
 
 /* ═══ 2026 ════════════════════════════════════════════════════════ */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:1px;
+/* cinq cases : on fixe les colonnes pour ne jamais laisser de case vide */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
   background:var(--hair);border:1px solid var(--hair)}
+.stats .stat--don{grid-column:span 2}
+@media (min-width:560px){ .stats{grid-template-columns:repeat(3,1fr)} }
+@media (min-width:980px){
+  .stats{grid-template-columns:repeat(5,1fr)}
+  .stats .stat--don{grid-column:auto}
+}
 .stat{background:rgba(14,8,36,.86);padding:1.5rem 1.1rem;min-width:0}
+/* la cinquième case renvoie au détail des dons, plus bas dans la page */
+a.stat--don{text-decoration:none;color:inherit;display:block;position:relative;
+  transition:background .18s ease}
+a.stat--don:hover,a.stat--don:focus-visible{background:rgba(255,194,75,.1)}
+a.stat--don b{color:var(--gold)}
+a.stat--don::after{content:"↓";position:absolute;top:1rem;right:1rem;
+  font-family:var(--ff-m);font-size:.8rem;color:var(--gold);opacity:.55}
+.band--light a.stat--don::after{color:#9A5410;opacity:.75}
+.band--light a.stat--don:hover{background:#FFF4E6}
 .stat b{display:block;font-family:var(--ff-d);font-weight:900;line-height:.9;
   font-size:clamp(2.1rem,5vw,3rem)}
 .stat span{display:block;margin-top:.45rem;font-family:var(--ff-m);font-size:.64rem;
@@ -1199,6 +1215,7 @@ main,header,footer,.ribbon,.ticker{padding-left:var(--rail)}
       <div class="stat"><b data-count="1500">1 500</b><span>visiteurs</span><em>sur le week-end</em></div>
       <div class="stat"><b data-count="30">30</b><span>boucles en solo</span><em>en 2026</em></div>
       <div class="stat"><b data-count="70">70</b><span>bénévoles</span><em>jour et nuit</em></div>
+      <a class="stat stat--don" href="#dons"><b data-count="941">941 €</b><span>reversés</span><em>à deux associations</em></a>
     </div>
 
     <div class="palm rv">
@@ -1521,7 +1538,7 @@ main,header,footer,.ribbon,.ticker{padding-left:var(--rail)}
   </div>
 </section>
 
-<section class="band rule-top">
+<section class="band rule-top" id="dons">
   <div class="wrap">
     <div class="head rv">
       <p class="chap"><i>06</i><span>Ce que votre dossard a financé</span></p>
