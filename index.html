@@ -649,18 +649,48 @@ main,header,footer,.ribbon,.ticker{padding-left:var(--rail)}
   margin-top:.66em}
 .col li b{color:var(--cream);font-weight:600}
 
-.solid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:1px;
-  background:var(--hair);border:1px solid var(--hair)}
-.solid__c{background:rgba(14,8,36,.86);padding:1.6rem 1.4rem;min-width:0}
-.solid__c > b, .solid__head > b{display:block;font-family:var(--ff-d);font-weight:800;text-transform:uppercase;
-  font-size:1.6rem;line-height:1;color:var(--magenta);margin-bottom:.6rem}
-.solid__c p{font-size:.92rem;color:#C9BFDC}
-.solid__c p b{display:inline;font-family:inherit;font-size:inherit;font-weight:600;
-  text-transform:none;letter-spacing:0;line-height:inherit;color:var(--cream);margin:0}
-.solid__head{display:flex;align-items:center;gap:1rem;margin-bottom:.7rem}
-.solid__head > b{margin-bottom:0}
-.solid__logo{height:76px;width:auto;flex:none;display:block;background:#fff;
+/* ── ce que le dossard a financé ───────────────────────────────────────
+   le total d'abord, puis le détail par bénéficiaire, façon reçu.        */
+.total{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1.1rem;
+  margin:clamp(1.4rem,3vw,2.2rem) 0 1px;padding:clamp(1.1rem,2.6vw,1.7rem) clamp(1.2rem,3vw,2rem);
+  border:1px solid rgba(255,194,75,.42);
+  background:linear-gradient(104deg,rgba(255,194,75,.17),rgba(232,70,58,.1) 58%,transparent)}
+.total b{font-family:var(--ff-d);font-weight:800;line-height:.86;letter-spacing:.01em;
+  font-size:clamp(3.2rem,9vw,5.6rem);color:var(--gold);
+  font-variant-numeric:tabular-nums}
+.total span{font-family:var(--ff-m);font-size:.74rem;font-weight:500;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--cream)}
+
+.dons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));
+  gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.don{background:rgba(14,8,36,.86);padding:1.5rem 1.4rem 1.7rem;min-width:0;
+  position:relative;overflow:hidden}
+.don::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,var(--rouge),var(--magenta))}
+.don--local::before{background:linear-gradient(90deg,var(--gold),var(--c-rando,#2ECB80))}
+.don__h{display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:.7rem 1rem;min-height:76px;margin-bottom:1rem}
+.don__logo{height:76px;width:auto;flex:none;display:block;background:#fff;
   box-shadow:0 0 0 1px rgba(255,243,230,.18)}
+.don__hash{font-family:var(--ff-d);font-weight:800;text-transform:uppercase;
+  font-size:2.1rem;line-height:1;color:var(--gold)}
+.don__tag{font-family:var(--ff-m);font-size:.6rem;font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:#9FE8C4;white-space:nowrap;
+  border:1px solid rgba(46,203,128,.5);background:rgba(46,203,128,.12);
+  padding:.34rem .6rem;border-radius:999px}
+.don__tag::before{content:"✓ "}
+.don__n{display:block;font-family:var(--ff-d);font-weight:800;line-height:.9;
+  font-size:clamp(2.6rem,6vw,3.6rem);color:var(--cream);font-variant-numeric:tabular-nums}
+.don__who{display:block;font-family:var(--ff-m);font-size:.68rem;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--magenta);
+  margin:.5rem 0 .9rem}
+.don--local .don__who{color:var(--gold)}
+.don p{font-size:.92rem;color:#C9BFDC;margin:0}
+.don p b{color:var(--cream);font-weight:600}
+@media (max-width:460px){
+  .don__h{min-height:0}
+  .don__tag{white-space:normal}
+}
 
 .volunteer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);
   align-items:stretch;border:1px solid var(--line);overflow:hidden}
@@ -960,6 +990,9 @@ main,header,footer,.ribbon,.ticker{padding-left:var(--rail)}
   background:linear-gradient(transparent,rgba(9,5,25,.93))}
 .feat figcaption em{font-style:normal;color:var(--gold)}
 @media (max-width:700px){ .feat img{aspect-ratio:4/3} }
+/* la photo de remise est un portrait de groupe : le format très large la décapite */
+.feat--don img{aspect-ratio:3/2;object-position:50% 40%}
+@media (max-width:700px){ .feat--don img{aspect-ratio:4/3} }
 
 .write{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);
   gap:1.4rem clamp(1.4rem,3vw,2.6rem);align-items:center;border:1px solid var(--line);
@@ -1491,27 +1524,47 @@ main,header,footer,.ribbon,.ticker{padding-left:var(--rail)}
 <section class="band rule-top">
   <div class="wrap">
     <div class="head rv">
-      <p class="chap"><i>06</i><span>Ce que votre dossard finance</span></p>
+      <p class="chap"><i>06</i><span>Ce que votre dossard a financé</span></p>
       <h2>Courir sert aussi<br>à <em>autre chose</em></h2>
-    </div>
-    <div class="solid rv">
-      <div class="solid__c">
-        <div class="solid__head">
-          <img class="solid__logo" src="img/ligue.svg" width="101" height="117"
-               alt="Logo de la Ligue contre le cancer" loading="lazy">
-          <b>1 € par dossard</b>
-        </div>
-        <p>Une donation caritative à la <b>Ligue contre le cancer</b>, sur chaque inscription
-          et chaque épreuve. C'était l'engagement de 2026, il est reconduit.</p></div>
-      <div class="solid__c"><b>Une part des bénéfices</b>
-        <p>Reversée à l'<b>Association des Parents d'Élèves de Feins</b> : des sorties, du
-          matériel et des projets en plus pour les élèves de l'école de Feins.
-          <b style="color:var(--gold)">#local</b></p></div>
+      <p class="lede">Un euro par dossard pour la recherche, une part des bénéfices pour
+        l'école du village. L'édition 2026 est soldée&nbsp;: voilà ce que vos kilomètres
+        ont rapporté, et à qui.</p>
     </div>
 
-    <figure class="feat rv">
-      <img src="img/r-enfants.jpg" alt="Le départ d'une course enfants, édition 2026" loading="lazy">
-      <figcaption>Les courses enfants,<br><em>dès 500 mètres</em></figcaption>
+    <div class="total rv">
+      <b data-count="941">941 €</b>
+      <span>reversés après la première édition</span>
+    </div>
+
+    <div class="dons rv">
+      <div class="don">
+        <div class="don__h">
+          <img class="don__logo" src="img/ligue.svg" width="101" height="117"
+               alt="Logo de la Ligue contre le cancer" loading="lazy">
+          <span class="don__tag">Versé</span>
+        </div>
+        <b class="don__n" data-count="641">641 €</b>
+        <span class="don__who">Ligue contre le cancer</span>
+        <p>Un euro par dossard, sur chaque inscription et chaque épreuve. C'était
+          l'engagement de 2026&nbsp;: <b>il est reconduit en 2027</b>.</p>
+      </div>
+
+      <div class="don don--local">
+        <div class="don__h">
+          <span class="don__hash">#local</span>
+          <span class="don__tag">Remis le 4 décembre</span>
+        </div>
+        <b class="don__n" data-count="300">300 €</b>
+        <span class="don__who">Parents d'élèves de Feins</span>
+        <p>Une part des bénéfices pour l'<b>APE de Feins</b>&nbsp;: des sorties, du matériel
+          et des projets en plus pour les élèves de l'école.</p>
+      </div>
+    </div>
+
+    <figure class="feat feat--don rv">
+      <img src="img/don-ape.jpg" width="1190" height="892" loading="lazy"
+           alt="Remise du chèque de 300 euros à l'Association des parents d'élèves de Feins, le 4 décembre 2026">
+      <figcaption>Le chèque remis à l'APE,<br><em>le 4 décembre</em></figcaption>
     </figure>
   </div>
 </section>
